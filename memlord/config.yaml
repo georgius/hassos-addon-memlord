@@ -1,6 +1,6 @@
 ---
 name: Memlord
-version: "0.3.4-5"
+version: "0.3.4-6"
 slug: memlord
 description: Multi-user memory server for AI agents (MCP), using an external PostgreSQL database
 url: https://github.com/MyrikLD/memlord
