@@ -52,10 +52,12 @@ To update Memlord, change the image tag in both `memlord/build.yaml` and
 
 To release a version:
 
-1. Set `version` in `memlord/config.yaml`, for example `0.3.4-7` (Memlord
+1. Describe the changes in `memlord/CHANGELOG.md`, which Home Assistant shows with
+   the update.
+2. Set `version` in `memlord/config.yaml`, for example `0.3.4-7` (Memlord
    version, then the app revision), and merge it to `main`. A push to `main`
    publishes only the `edge` image.
-2. Publish a GitHub release right away, with a tag equal to that version. This
+3. Publish a GitHub release right away, with a tag equal to that version. This
    builds the image that Home Assistant installs, so the update fails until the
    build is finished.
 
