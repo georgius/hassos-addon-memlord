@@ -1,6 +1,6 @@
 ---
 name: Memlord
-version: "0.3.4-6"
+version: "0.3.4-7"
 slug: memlord
 description: >-
   Long-term memory for AI agents over MCP.
