@@ -10,7 +10,6 @@ arch:
   - aarch64
   - amd64
 startup: services
-boot: auto
 timeout: 90
 # Container port 8000 is published on 8020, so it does not clash with
 # other apps that commonly use 8000.
@@ -19,7 +18,8 @@ ports:
 ports_description:
   8000/tcp: Web UI and MCP endpoint (/mcp)
 webui: http://[HOST]:[PORT:8000]/
-# Memories live in the external database, so this app's own backup does not contain them.
+# Memories live in the external database, so this app's own backup does not
+# contain them.
 # The embedding model is downloaded again when it is missing.
 backup_exclude:
   - "*/onnx"

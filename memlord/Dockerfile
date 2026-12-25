@@ -1,4 +1,5 @@
 ARG BUILD_FROM=ghcr.io/myrikld/memlord:0.3.4
+# hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
 ARG BUILD_ARCH
