@@ -2,7 +2,9 @@
 name: Memlord
 version: "0.3.4-6"
 slug: memlord
-description: Multi-user memory server for AI agents (MCP), using an external PostgreSQL database
+description: >-
+  Long-term memory for AI agents over MCP.
+  Needs a PostgreSQL database with pgvector
 url: https://github.com/MyrikLD/memlord
 arch:
   - aarch64
