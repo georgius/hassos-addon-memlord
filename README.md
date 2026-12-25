@@ -8,12 +8,14 @@ them again in later conversations.
 
 ## What it depends on
 
-| Dependency                                                    | Required | Notes                                                                                    |
-| ------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| Home Assistant with apps (Supervisor)                         | Yes      | On `amd64` or `aarch64`                                                                  |
-| PostgreSQL 15 or newer with the `vector` extension (pgvector) | Yes      | **Not included.** For example the [TimescaleDB app][timescaledb], which contains pgvector |
-| Internet access on the first start                            | Yes      | Downloads the embedding model, about 470 MB, from Hugging Face                           |
-| Model Context Protocol Client integration                     | No       | Only to use Memlord from Home Assistant conversation agents                              |
+- **Home Assistant with apps (Supervisor)**, on `amd64` or `aarch64`.
+- **PostgreSQL 15 or newer with the `vector` extension (pgvector).** It is not
+  included. You can use the [TimescaleDB app][timescaledb], which contains
+  pgvector, or any other server.
+- **Internet access on the first start**, to download the embedding model (about
+  470 MB) from Hugging Face.
+- Optional: the **Model Context Protocol Client** integration, to use Memlord
+  from Home Assistant conversation agents.
 
 The app is built on the official Memlord image, `ghcr.io/myrikld/memlord`.
 Embeddings are computed locally, so no AI service or API key is needed for them.
@@ -35,6 +37,27 @@ Embeddings are computed locally, so no AI service or API key is needed for them.
 [memlord/DOCS.md](memlord/DOCS.md) covers the database setup, all options,
 connecting Home Assistant and other agents, backups and troubleshooting. Home
 Assistant shows the same text on the app's **Documentation** tab.
+
+## Development
+
+- `memlord/config.yaml`: app metadata, options and their schema. Describe every
+  option in `memlord/translations/en.yaml` and `memlord/DOCS.md` too.
+- `memlord/README.md`: intro shown in the app store.
+- `memlord/run.sh`: waits for the database and starts Memlord.
+- `memlord/start.py`: allows a plain `http://` base URL on the home network.
+- `memlord/ha_clients.py`: creates the OAuth clients for `home_assistant_users`.
+
+To update Memlord, change the image tag in both `memlord/build.yaml` and
+`memlord/Dockerfile`.
+
+To release a version:
+
+1. Set `version` in `memlord/config.yaml`, for example `0.3.4-7` (Memlord
+   version, then the app revision), and merge it to `main`. A push to `main`
+   publishes only the `edge` image.
+2. Publish a GitHub release right away, with a tag equal to that version. This
+   builds the image that Home Assistant installs, so the update fails until the
+   build is finished.
 
 ## License
 
