@@ -1,0 +1,28 @@
+---
+configuration:
+  database_url:
+    name: Database URL
+    description: >-
+      Connection to your PostgreSQL database, for example
+      postgresql+asyncpg://memory_user:PASSWORD@77b2833f-timescaledb:5432/memory.
+      The database must exist and have the vector extension (pgvector) enabled.
+      URL-encode special characters in the password.
+  base_url:
+    name: Base URL
+    description: >-
+      The address all clients use to reach Memlord, without a slash or path at
+      the end, for example http://192.168.1.50:8020. Sign-in fails when clients
+      use a different address. Plain http:// works only for local addresses.
+  allow_registration:
+    name: Allow registration
+    description: >-
+      Lets anyone who can open Memlord create an account. Turn it off once
+      everyone has one.
+  home_assistant_users:
+    name: Home Assistant users
+    description: >-
+      One name for each person who uses Memlord through Home Assistant. The app
+      log shows an OAuth Client ID and Secret for each name. Do not share one
+      between two people.
+network:
+  8000/tcp: Web UI and MCP endpoint (/mcp). The port must match the Base URL.
