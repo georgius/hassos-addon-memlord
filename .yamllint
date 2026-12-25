@@ -1,0 +1,9 @@
+---
+extends: default
+
+rules:
+  line-length:
+    max: 140
+  comments:
+    # Prettier puts one space before a comment.
+    min-spaces-from-content: 1
